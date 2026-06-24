@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOFIAYJULISA</title>
-
+    <title>SOFÍA — Cyberpunk Familiar</title>
     <style>
         body {
             margin: 0;
@@ -12,8 +11,8 @@
             background: #0a0014;
             color: #fff;
             text-align: center;
+            overflow-x: hidden;
         }
-
         header {
             padding: 40px 20px;
             background: linear-gradient(135deg, #5a00ff, #d400ff);
@@ -22,15 +21,14 @@
             letter-spacing: 3px;
             text-shadow: 0 0 15px #d400ff;
             border-bottom: 2px solid #7a00ff;
+            cursor: pointer;
         }
-
         .menu {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 18px;
             padding: 25px;
         }
-
         .card {
             background: rgba(40, 0, 70, 0.7);
             padding: 25px;
@@ -41,15 +39,39 @@
             font-size: 20px;
             font-weight: bold;
             text-shadow: 0 0 10px #d400ff;
+            cursor: pointer;
         }
-
         .card:hover {
             background: rgba(90, 0, 150, 0.9);
             transform: scale(1.08);
             box-shadow: 0 0 20px #d400ff;
             border-color: #d400ff;
         }
-
+        .content-section {
+            display: none;
+            padding: 40px 20px;
+            min-height: 50vh;
+        }
+        .content-box {
+            background: rgba(40, 0, 70, 0.5);
+            border: 2px solid #d400ff;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 0 20px #5a00ff;
+        }
+        .btn-back {
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: #d400ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px #d400ff;
+        }
         footer {
             margin-top: 40px;
             padding: 20px;
@@ -59,27 +81,61 @@
         }
     </style>
 </head>
-
 <body>
 
-<header>
-    SOFIAYJULISA
-</header>
+    <header onclick="showHome()">SOFÍA</header>
 
-<div class="menu">
-    <div class="card">Finanzas</div>
-    <div class="card">Salud</div>
-    <div class="card">Educación</div>
-    <div class="card">Motivación</div>
-    <div class="card">Recetas</div>
-    <div class="card">Herramientas</div>
-    <div class="card">Ayuda</div>
-    <div class="card">Legal</div>
-</div>
+    <div class="menu" id="mainMenu">
+        <div class="card" onclick="openSection('finanzas')">Finanzas</div>
+        <div class="card" onclick="openSection('salud')">Salud</div>
+        <div class="card" onclick="openSection('educacion')">Educación</div>
+        <div class="card" onclick="openSection('motivacion')">Motivación</div>
+        <div class="card" onclick="openSection('recetas')">Recetas</div>
+        <div class="card" onclick="openSection('herramientas')">Herramientas</div>
+        <div class="card" onclick="openSection('ayuda')">Ayuda</div>
+        <div class="card" onclick="openSection('legal')">Legal</div>
+    </div>
 
-<footer>
-    Creado con amor para Julisa 💜✨
-</footer>
+    <div id="finanzas" class="content-section">
+        <div class="content-box">
+            <h2>📊 Finanzas</h2>
+            <p>Aquí podrás gestionar tus presupuestos y metas de ahorro para la familia.</p>
+            <button class="btn-back" onclick="showHome()">Volver al Menú</button>
+        </div>
+    </div>
 
+    <div id="salud" class="content-section">
+        <div class="content-box">
+            <h2>🍏 Salud</h2>
+            <p>Seguimiento de citas médicas y hábitos saludables.</p>
+            <button class="btn-back" onclick="showHome()">Volver al Menú</button>
+        </div>
+    </div>
+
+    <div id="motivacion" class="content-section">
+        <div class="content-box">
+            <h2>✨ Motivación</h2>
+            <p>"Nunca des un paso atrás, siempre mira hacia adelante."</p>
+            <button class="btn-back" onclick="showHome()">Volver al Menú</button>
+        </div>
+    </div>
+
+    <footer> Creado con amor para Julisa 💜✨ </footer>
+
+    <script>
+        function openSection(id) {
+            document.getElementById('mainMenu').style.display = 'none';
+            let sections = document.querySelectorAll('.content-section');
+            sections.forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function showHome() {
+            let sections = document.querySelectorAll('.content-section');
+            sections.forEach(s => s.style.display = 'none');
+            document.getElementById('mainMenu').style.display = 'grid';
+        }
+    </script>
 </body>
 </html>
